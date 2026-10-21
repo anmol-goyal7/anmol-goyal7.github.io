@@ -254,7 +254,7 @@
         </li>
         <li>
           <p><a href="https://github.com/anmol-goyal7/mini-compiler" target="_blank" rel="noopener noreferrer">mini compiler</a> <span class="meta">2026</span></p>
-          <p>lexer, recursive descent parser, typed ast and x86-64 codegen (at&amp;t syntax) for a minimal c subset. no llvm. the output assembles, links, and returns the right exit code.</p>
+          <p>lexer, recursive descent parser, ast and x86-64 codegen (at&amp;t syntax), no llvm. it compiles the smallest c program, <code>int main() { return n; }</code>, end to end: the output assembles, links, and returns the right exit code. anything outside that is rejected with a line:column error. growing the grammar is next.</p>
         </li>
         <li>
           <p><a href="https://github.com/anmol-goyal7/Matrix-OpenMP-Benchmark" target="_blank" rel="noopener noreferrer">matrix openmp benchmark</a> <span class="meta">2025</span></p>
@@ -360,8 +360,8 @@
 
       <h3>blockers</h3>
       <ul>
-        <li><strong>no-shorts</strong> blocks youtube shorts and instagram reels for good while the rest of both sites keeps working. it's a browser policy plus a force-installed extension, with tests.</li>
-        <li><strong>social-block</strong> null-routes instagram, linkedin, x and reddit between 22:00 and 06:00 on systemd timers.</li>
+        <li><strong>no-shorts</strong> blocks youtube shorts for good while the rest of youtube keeps working, and blocks instagram entirely. it's a browser policy plus a force-installed extension, with tests.</li>
+        <li><strong><a href="https://github.com/anmol-goyal7/social-block" target="_blank" rel="noopener noreferrer">social-block</a></strong> null-routes instagram, linkedin, x and reddit between 22:00 and 06:00, run by a small systemd daemon.</li>
       </ul>
 
       <h3>small things</h3>
