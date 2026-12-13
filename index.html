@@ -184,6 +184,17 @@
 
   .stack dd { margin: 0; }
 
+  /* demos: a looping preview above each description */
+  .preview {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 0 0 0.6rem;
+    background: var(--code-bg);
+  }
+
   /* one page visible at a time; without javascript everything shows */
   .js .view { display: none; }
 
@@ -232,6 +243,7 @@
   <nav class="pages" aria-label="pages">
     <ul>
       <li><a href="#about">about</a></li>
+      <li><a href="#demos">demos</a></li>
       <li><a href="#bookshelf">bookshelf</a></li>
       <li><a href="#setup">setup</a></li>
       <li><a href="#training">training</a></li>
@@ -268,6 +280,28 @@
         <li><strong>graphics.</strong> spent my 2nd semester mostly understanding how a ray tracer works. looking towards getting deeper into it, but for now there's not particularly anything graphics-related that i am doing.</li>
         <li><strong>space.</strong> read about black holes and the big bang theory in high school. these days i spend my free time reading about space rovers.</li>
       </ul>
+    </section>
+
+    <!-- demos -->
+    <section class="view" data-page="demos" aria-labelledby="t-demos">
+      <h1 id="t-demos" class="visually-hidden">demos</h1>
+
+      <p>physics sims i wrote from scratch in c++ (raylib and eigen) while following matthias müller's <cite>ten minute physics</cite>, compiled to webassembly so they run in the browser. <code>esc</code> stops a sim; reload the page to start it again.</p>
+
+      <h2>cannonball 2d</h2>
+      <video class="preview" src="demos/cannonball2d/preview.mp4" poster="demos/cannonball2d/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of cannonball 2d"></video>
+      <p>a ball launched under gravity, stepped with symplectic euler and bouncing off the floor and walls.</p>
+      <p><a href="demos/cannonball2d/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/01_cannonball2d" target="_blank" rel="noopener noreferrer">source</a></p>
+
+      <h2>cannonball 3d</h2>
+      <video class="preview" src="demos/cannonball3d/preview.mp4" poster="demos/cannonball3d/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of cannonball 3d"></video>
+      <p>the same cannonball in a 3d box, bouncing off the floor and four walls while the camera orbits around it.</p>
+      <p><a href="demos/cannonball3d/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/02_cannonball3d" target="_blank" rel="noopener noreferrer">source</a></p>
+
+      <h2>billiards</h2>
+      <video class="preview" src="demos/billiards/preview.mp4" poster="demos/billiards/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of billiards"></video>
+      <p>30 balls of different sizes colliding with each other and the walls, with a slider for restitution: 1 is perfectly elastic, 0 fully inelastic.</p>
+      <p><a href="demos/billiards/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/03_billiards" target="_blank" rel="noopener noreferrer">source</a></p>
     </section>
 
     <!-- bookshelf -->
@@ -398,11 +432,23 @@
 </div>
 
 <script>
-  // tiny hash router: #about, #bookshelf, #setup, #training
+  // tiny hash router: #about, #demos, #bookshelf, #setup, #training
   (function () {
-    var pages = ['about', 'bookshelf', 'setup', 'training'];
+    var pages = ['about', 'demos', 'bookshelf', 'setup', 'training'];
     var views = document.querySelectorAll('.view');
     var links = document.querySelectorAll('.pages a');
+    var previews = document.querySelectorAll('.preview');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // previews only play while #demos is showing; with reduced motion they get controls instead
+    previews.forEach(function (v) { if (still) v.controls = true; });
+
+    function playPreviews(on) {
+      previews.forEach(function (v) {
+        if (on && !still) { var p = v.play(); if (p) p.catch(function () {}); }
+        else v.pause();
+      });
+    }
 
     function show() {
       var name = location.hash.slice(1);
@@ -416,6 +462,7 @@
         else a.removeAttribute('aria-current');
       });
       document.title = name === 'about' ? 'anmol goyal' : name + ' - anmol goyal';
+      playPreviews(name === 'demos');
       window.scrollTo(0, 0);
     }
 

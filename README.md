@@ -3,7 +3,7 @@
 My personal site, live at **[anmol-goyal7.github.io](https://anmol-goyal7.github.io)**.
 
 A single static page: no build step, no dependencies, no framework. Just HTML with
-inline CSS and about 30 lines of vanilla JavaScript.
+inline CSS and about 40 lines of vanilla JavaScript.
 
 ## Layout
 
@@ -11,13 +11,19 @@ inline CSS and about 30 lines of vanilla JavaScript.
 | --- | --- |
 | `index.html` | The whole site — markup, styles and the hash router, in one file |
 | `404.html` | Not-found page, served automatically by GitHub Pages |
+| `demos/` | WebAssembly builds of my physics sims, one folder each, with a preview video |
 | `resume.pdf` | Linked from the header |
 
 ## How it works
 
-The four sections (`about`, `bookshelf`, `setup`, `training`) all live in
+The five sections (`about`, `demos`, `bookshelf`, `setup`, `training`) all live in
 `index.html` as `<section class="view">` blocks. A small hash router shows one at a
-time and keeps `#about`, `#bookshelf`, `#setup` and `#training` linkable.
+time and keeps `#about`, `#demos`, `#bookshelf`, `#setup` and `#training` linkable.
+
+The demos are built from [anmol-goyal7/sim](https://github.com/anmol-goyal7/sim) with
+`scripts/build_web.sh`, which writes a `.html`, `.js` and `.wasm` per sim into
+`build-web/`. Each one is copied into `demos/<name>/`, with the `.html` renamed to
+`index.html`.
 
 With JavaScript disabled, every section renders as one long page — the router
 hides sections only after the `js` class lands on `<html>`.
