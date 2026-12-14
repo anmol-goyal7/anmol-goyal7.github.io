@@ -286,17 +286,12 @@
     <section class="view" data-page="demos" aria-labelledby="t-demos">
       <h1 id="t-demos" class="visually-hidden">demos</h1>
 
-      <p>physics sims i wrote from scratch in c++ (raylib and eigen) while following matthias müller's <cite>ten minute physics</cite>, compiled to webassembly so they run in the browser. <code>esc</code> stops a sim; reload the page to start it again.</p>
+      <p>physics sims i wrote from scratch in c++ with raylib, compiled to webassembly so they run in the browser. the rocket is my own project, built up in stages; billiards is from following matthias müller's <cite>ten minute physics</cite>, with eigen for the vector math. <code>esc</code> stops a sim; reload the page to start it again.</p>
 
-      <h2>cannonball 2d</h2>
-      <video class="preview" src="demos/cannonball2d/preview.mp4" poster="demos/cannonball2d/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of cannonball 2d"></video>
-      <p>a ball launched under gravity, stepped with symplectic euler and bouncing off the floor and walls.</p>
-      <p><a href="demos/cannonball2d/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/01_cannonball2d" target="_blank" rel="noopener noreferrer">source</a></p>
-
-      <h2>cannonball 3d</h2>
-      <video class="preview" src="demos/cannonball3d/preview.mp4" poster="demos/cannonball3d/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of cannonball 3d"></video>
-      <p>the same cannonball in a 3d box, bouncing off the floor and four walls while the camera orbits around it.</p>
-      <p><a href="demos/cannonball3d/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/02_cannonball3d" target="_blank" rel="noopener noreferrer">source</a></p>
+      <h2>rocket</h2>
+      <video class="preview" src="demos/rocket/preview.mp4" poster="demos/rocket/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of rocket"></video>
+      <p>a falcon 9 launch with its real numbers: 549 t at liftoff and 7.6 MN of thrust, burning 395.7 t of propellant until the engines cut off at about 144 s, then coasting and falling back. no air yet; drag, tilt and landing come in later stages.</p>
+      <p><a href="demos/rocket/">run it</a></p>
 
       <h2>billiards</h2>
       <video class="preview" src="demos/billiards/preview.mp4" poster="demos/billiards/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of billiards"></video>
