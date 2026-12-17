@@ -36,15 +36,16 @@ No toolchain required. Open the file directly:
 xdg-open index.html
 ```
 
-Or serve it, which is closer to how GitHub Pages behaves (root-relative links and
-the 404 page resolve properly):
+Or serve it, which is closer to how GitHub Pages behaves (root-relative links
+resolve properly):
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>. To check the 404 page, request any path that
-doesn't exist.
+Then visit <http://localhost:8000>. To check the 404 page, open
+<http://localhost:8000/404.html>; Python's server shows its own error page for
+missing paths, while GitHub Pages serves `404.html`.
 
 ## Deploying
 

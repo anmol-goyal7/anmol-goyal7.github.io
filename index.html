@@ -30,6 +30,8 @@
     box-sizing: border-box;
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
   }
 
   html { scroll-padding-top: env(safe-area-inset-top, 0px); }
@@ -253,7 +255,7 @@
   <main class="main">
 
     <!-- about -->
-    <section class="view" data-page="about" aria-labelledby="t-about">
+    <section class="view" id="about" data-page="about" aria-labelledby="t-about">
       <h1 id="t-about" class="visually-hidden">about</h1>
 
       <p>i am a cs sophomore who likes messing around with c++. i spend most of my time doing math and working with robotics.</p>
@@ -279,24 +281,24 @@
     </section>
 
     <!-- demos -->
-    <section class="view" data-page="demos" aria-labelledby="t-demos">
+    <section class="view" id="demos" data-page="demos" aria-labelledby="t-demos">
       <h1 id="t-demos" class="visually-hidden">demos</h1>
 
       <p>physics sims i wrote from scratch in c++ with raylib, compiled to webassembly so they run in the browser. the rocket is my own project, built up in stages; billiards is from following matthias müller's <cite>ten minute physics</cite>, with eigen for the vector math. <code>esc</code> stops a sim; reload the page to start it again.</p>
 
       <h2>rocket</h2>
-      <video class="preview" src="demos/rocket/preview.mp4" poster="demos/rocket/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of rocket"></video>
+      <video class="preview" src="demos/rocket/preview.mp4" poster="demos/rocket/preview.jpg" width="480" height="360" controls muted loop playsinline preload="none" aria-label="preview of rocket"></video>
       <p>a falcon 9 launch with its real numbers: 549 t at liftoff and 7.6 MN of thrust, burning 395.7 t of propellant until the engines cut off at about 144 s, then coasting and falling back. no air yet; drag, tilt and landing come in later stages.</p>
       <p><a href="demos/rocket/">run it</a></p>
 
       <h2>billiards</h2>
-      <video class="preview" src="demos/billiards/preview.mp4" poster="demos/billiards/preview.jpg" width="480" height="360" muted loop playsinline preload="none" aria-label="preview of billiards"></video>
+      <video class="preview" src="demos/billiards/preview.mp4" poster="demos/billiards/preview.jpg" width="480" height="360" controls muted loop playsinline preload="none" aria-label="preview of billiards"></video>
       <p>30 balls of different sizes colliding with each other and the walls, with a slider for restitution: 1 is perfectly elastic, 0 fully inelastic. the preview slides it from 1 to 0 and back.</p>
       <p><a href="demos/billiards/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/03_billiards" target="_blank" rel="noopener noreferrer">source</a></p>
     </section>
 
     <!-- bookshelf -->
-    <section class="view" data-page="bookshelf" aria-labelledby="t-bookshelf">
+    <section class="view" id="bookshelf" data-page="bookshelf" aria-labelledby="t-bookshelf">
       <h1 id="t-bookshelf" class="visually-hidden">bookshelf</h1>
       <ul>
         <li>
@@ -327,7 +329,7 @@
     </section>
 
     <!-- setup -->
-    <section class="view" data-page="setup" aria-labelledby="t-setup">
+    <section class="view" id="setup" data-page="setup" aria-labelledby="t-setup">
       <h1 id="t-setup" class="visually-hidden">setup</h1>
 
       <p>i can use my entire setup without a trackpad or a mouse.</p>
@@ -402,7 +404,7 @@
     </section>
 
     <!-- training -->
-    <section class="view" data-page="training" aria-labelledby="t-training">
+    <section class="view" id="training" data-page="training" aria-labelledby="t-training">
       <h1 id="t-training" class="visually-hidden">training</h1>
 
       <h2>tae-kwon-do</h2>
@@ -431,8 +433,11 @@
     var previews = document.querySelectorAll('.preview');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // previews only play while #demos is showing; with reduced motion they get controls instead
-    previews.forEach(function (v) { if (still) v.controls = true; });
+    // the ids are for browsers without javascript; drop them so the browser doesn't scroll past the header
+    views.forEach(function (v) { v.removeAttribute('id'); });
+
+    // previews only play while #demos is showing; with reduced motion they keep their controls instead
+    previews.forEach(function (v) { v.controls = still; });
 
     function playPreviews(on) {
       previews.forEach(function (v) {
