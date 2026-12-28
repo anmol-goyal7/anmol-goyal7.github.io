@@ -11,14 +11,16 @@ inline CSS and about 40 lines of vanilla JavaScript.
 | --- | --- |
 | `index.html` | The whole site — markup, styles and the hash router, in one file |
 | `404.html` | Not-found page, served automatically by GitHub Pages |
-| `demos/` | WebAssembly builds of my physics sims, one folder each, with a preview video |
+| `demos/` | WebAssembly builds of my physics sims, one folder each; not linked from the site |
+| `work/` | Pictures shown beside the projects on the about page |
+| `blackhole/` | Page about the black hole project, with its video |
 | `resume.pdf` | Linked from the header |
 
 ## How it works
 
-The five sections (`about`, `demos`, `bookshelf`, `setup`, `training`) all live in
+The three sections (`about`, `setup`, `training`) all live in
 `index.html` as `<section class="view">` blocks. A small hash router shows one at a
-time and keeps `#about`, `#demos`, `#bookshelf`, `#setup` and `#training` linkable.
+time and keeps `#about`, `#setup` and `#training` linkable.
 
 The demos are built from [anmol-goyal7/sim](https://github.com/anmol-goyal7/sim) with
 `scripts/build_web.sh`, which writes a `.html`, `.js` and `.wasm` per sim into
