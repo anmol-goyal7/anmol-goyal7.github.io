@@ -14,15 +14,42 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23111' stroke-width='3'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <style>
+  /* layout based on jon barron's site: https://github.com/jonbarron/jonbarron.github.io */
+
+  /* lato, latin letters only */
+  @font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXiWtFCc.woff2) format("woff2");
+  }
+
+  @font-face {
+    font-family: "Lato";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2) format("woff2");
+  }
+
+  @font-face {
+    font-family: "Lato";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ3q5d0.woff2) format("woff2");
+  }
+
   /* light only, whatever theme the browser or viewer asks for */
   :root {
     color-scheme: light;
     --paper: #ffffff;
-    --ink: #222222;
-    --muted: #6f6f6f;
-    --underline: #bdbdbd;
-    --code-bg: #f3f3f3;
-    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ink: #000000;
+    --muted: #555555;
+    --underline: #b0b0b0;
+    --code-bg: #f4f4f2;
+    --sans: "Lato", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
 
@@ -34,8 +61,6 @@
     padding-right: env(safe-area-inset-right, 0px);
   }
 
-  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
-
   *, *::before, *::after { box-sizing: inherit; }
 
   body {
@@ -44,27 +69,15 @@
     color: var(--ink);
     font-family: var(--sans);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.4;
     -webkit-text-size-adjust: 100%;
   }
 
-  /* content on the left, page list on the right */
   .wrap {
-    max-width: 52rem;
+    max-width: 800px;
     margin: 0 auto;
-    padding: 3.5rem 1.5rem 4rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 8rem;
-    grid-template-areas:
-      "head nav"
-      "main nav";
-    column-gap: 4.5rem;
-    align-items: start;
+    padding: 2.5rem 1rem 3rem;
   }
-
-  .head  { grid-area: head; }
-  .pages { grid-area: nav; }
-  .main  { grid-area: main; min-width: 0; }
 
   /* links: same colour as the text, thin grey underline */
   a {
@@ -92,28 +105,31 @@
     white-space: nowrap;
   }
 
-  /* header */
+  /* header: name, links and page list, all centred */
+  .head { text-align: center; }
+
   .name {
-    font-size: 1.2em;
-    font-weight: 700;
+    font-size: 32px;
+    line-height: 1.2;
     text-decoration: none;
   }
 
-  .connect {
+  .slashes {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.2rem 0.9rem;
-    margin-top: 0.3rem;
-  }
-
-  /* page list */
-  .pages ul {
+    justify-content: center;
     list-style: none;
-    margin: 0;
-    padding: 0.2rem 0 0;
+    margin: 0.7rem 0 0;
+    padding: 0;
   }
 
-  .pages li { margin: 0 0 0.15rem; }
+  .slashes li { margin: 0; }
+
+  .slashes li + li::before {
+    content: "/";
+    color: var(--muted);
+    margin: 0 0.6em;
+  }
 
   .pages a { text-decoration: none; }
 
@@ -122,29 +138,34 @@
   .pages a[aria-current="page"] { font-weight: 700; }
 
   /* text */
-  .main { margin-top: 2rem; margin-bottom: 1rem; }
+  .main { margin-top: 2rem; }
 
   h1, h2, h3 {
     font-size: 1em;
-    line-height: 1.35;
+    line-height: 1.3;
     margin: 0;
   }
 
   h2 {
-    font-size: 1.05em;
-    font-weight: 700;
-    margin: 2.25rem 0 0.6rem;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 2rem 0 0.7rem;
   }
 
   h3 {
-    font-weight: 400;
-    font-style: italic;
-    margin: 1.75rem 0 0.4rem;
+    font-weight: 700;
+    margin: 1.6rem 0 0.4rem;
   }
 
   .view > h1 + * { margin-top: 0; }
 
   p { margin: 0 0 0.9rem; }
+
+  .intro {
+    max-width: 34rem;
+    margin: 0 auto;
+    text-align: center;
+  }
 
   ul {
     margin: 0 0 0.9rem;
@@ -153,26 +174,59 @@
 
   li { margin-bottom: 0.45rem; }
 
-  li > p { margin: 0; }
-
   cite { font-style: italic; }
 
   code {
     font-family: var(--mono);
-    font-size: 0.88em;
+    font-size: 0.86em;
     background: var(--code-bg);
     padding: 0.05em 0.3em;
     border-radius: 3px;
     overflow-wrap: anywhere;
   }
 
-  .meta {
-    color: var(--muted);
-    font-size: 0.9em;
-    font-variant-numeric: tabular-nums;
+  /* projects: picture on the left, text on the right */
+  .project {
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: center;
+    margin-bottom: 30px;
   }
 
-  .entries > li { margin-bottom: 1rem; }
+  .project p { margin: 0; }
+
+  .project h3 { margin: 0; }
+
+  .project .desc { margin-top: 0.75rem; }
+
+  /* the link to a project's own page: bold, with a black underline */
+  .project .more { margin-top: 0.75rem; }
+
+  .more a {
+    font-weight: 700;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .more a:hover { text-decoration-color: var(--underline); }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--code-bg);
+  }
+
+  .credit {
+    margin: 2rem 0 0;
+    text-align: right;
+    font-size: 13px;
+    color: var(--muted);
+  }
 
   /* setup: role on the left, tool on the right */
   .stack {
@@ -186,45 +240,24 @@
 
   .stack dd { margin: 0; }
 
-  /* demos: a looping preview above each description */
-  .preview {
-    display: block;
-    width: 100%;
-    max-width: 480px;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    margin: 0 0 0.6rem;
-    background: var(--code-bg);
-  }
-
   /* one page visible at a time; without javascript everything shows */
   .js .view { display: none; }
 
   .js .view.active { display: block; }
 
-  /* phones: the page list moves under the header */
+  /* phones: smaller pictures, still beside the text */
   @media (max-width: 40rem) {
-    body { font-size: 16px; }
+    .wrap { padding: 1.75rem 1rem 2.5rem; }
 
-    .wrap {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas:
-        "head"
-        "nav"
-        "main";
-      padding: 2.5rem 1.25rem 3rem;
+    .name { font-size: 28px; }
+
+    .project {
+      grid-template-columns: 116px minmax(0, 1fr);
+      column-gap: 14px;
+      align-items: start;
     }
 
-    .pages ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.2rem 1.1rem;
-      padding-top: 1.25rem;
-    }
-
-    .pages li { margin: 0; }
-
-    .main { margin-top: 1.75rem; }
+    .shot { margin-top: 0.25rem; }
   }
 </style>
 </head>
@@ -233,24 +266,23 @@
 
   <header class="head">
     <a class="name" href="#about">anmol goyal</a>
-    <nav class="connect" aria-label="connect">
-      <a href="https://github.com/anmol-goyal7" target="_blank" rel="noopener noreferrer">github</a>
-      <a href="https://x.com/anmol_goyal7" target="_blank" rel="noopener noreferrer">x</a>
-      <a href="https://www.linkedin.com/in/anmol-goyal-92b460378/" target="_blank" rel="noopener noreferrer">linkedin</a>
-      <a href="mailto:anmolafk7@gmail.com">email</a>
-      <a href="https://anmol-goyal7.github.io/resume.pdf" target="_blank" rel="noopener">resume</a>
+    <nav aria-label="connect">
+      <ul class="slashes">
+        <li><a href="https://github.com/anmol-goyal7" target="_blank" rel="noopener noreferrer">github</a></li>
+        <li><a href="https://x.com/anmol_goyal7" target="_blank" rel="noopener noreferrer">x</a></li>
+        <li><a href="https://www.linkedin.com/in/anmol-goyal-92b460378/" target="_blank" rel="noopener noreferrer">linkedin</a></li>
+        <li><a href="mailto:anmolafk7@gmail.com">email</a></li>
+        <li><a href="https://anmol-goyal7.github.io/resume.pdf" target="_blank" rel="noopener">resume</a></li>
+      </ul>
+    </nav>
+    <nav class="pages" aria-label="pages">
+      <ul class="slashes">
+        <li><a href="#about">about</a></li>
+        <li><a href="#setup">setup</a></li>
+        <li><a href="#training">training</a></li>
+      </ul>
     </nav>
   </header>
-
-  <nav class="pages" aria-label="pages">
-    <ul>
-      <li><a href="#about">about</a></li>
-      <li><a href="#demos">demos</a></li>
-      <li><a href="#bookshelf">bookshelf</a></li>
-      <li><a href="#setup">setup</a></li>
-      <li><a href="#training">training</a></li>
-    </ul>
-  </nav>
 
   <main class="main">
 
@@ -258,73 +290,43 @@
     <section class="view" id="about" data-page="about" aria-labelledby="t-about">
       <h1 id="t-about" class="visually-hidden">about</h1>
 
-      <p>i am a cs sophomore who likes messing around with c++. i spend most of my time doing math and working with robotics.</p>
+      <p class="intro">i am a cs sophomore who likes messing around with c++. i spend most of my time doing math and working with robotics.</p>
 
       <h2>work</h2>
-      <ul class="entries">
-        <li>
-          <p><a href="https://github.com/anmol-goyal7/robotics" target="_blank" rel="noopener noreferrer">modern robotics in c++</a> <span class="meta">2026</span></p>
-          <p>working through <cite>modern robotics</cite> chapter by chapter and implementing the math in c++, built with cmake and tested as i go. some of it gets a mujoco visualization. still in progress.</p>
-        </li>
-        <li>
-          <p><a href="https://github.com/anmol-goyal7/ray-tracing" target="_blank" rel="noopener noreferrer">ray tracer in c++</a> <span class="meta">2026</span></p>
-          <p>recursive ray tracer built following <cite>ray tracing in one weekend</cite>: monte carlo sampling, diffuse, metal and dielectric materials, stochastic antialiasing, a defocus-blur camera and gamma correction. writes raw ppm, no dependencies.</p>
-        </li>
-      </ul>
+      <article class="project">
+        <video class="shot" src="work/blackhole.mp4" poster="work/blackhole.jpg" width="480" height="360" autoplay muted loop playsinline aria-label="glowing gas moving around a black hole"></video>
+        <div>
+          <h3><a href="https://github.com/anmol-goyal7/blackhole" target="_blank" rel="noopener noreferrer">black hole in c++</a></h3>
+          <p><em>raylib, eigen</em>, 2026</p>
+          <p><a href="https://github.com/anmol-goyal7/blackhole" target="_blank" rel="noopener noreferrer">code</a></p>
+          <p class="desc">i am trying to ray trace gargantua from interstellar, using kip thorne's paper on gravitational lensing to get closer to the simulation in the movie. still in progress.</p>
+          <p class="more"><a href="blackhole/">click here to see my progress and a ray traced black hole &rarr;</a></p>
+        </div>
+      </article>
+      <article class="project">
+        <img class="shot" src="work/robotics.jpg" width="480" height="360" alt="a torus of white dots with a red path running around it, drawn in mujoco">
+        <div>
+          <h3><a href="https://github.com/anmol-goyal7/robotics" target="_blank" rel="noopener noreferrer">modern robotics in c++</a></h3>
+          <p><em>eigen, mujoco</em>, 2026</p>
+          <p><a href="https://github.com/anmol-goyal7/robotics" target="_blank" rel="noopener noreferrer">code</a></p>
+          <p class="desc">working through <cite>modern robotics</cite> chapter by chapter and implementing the math in c++, built with cmake and tested as i go. some of it gets a mujoco visualization. still in progress.</p>
+        </div>
+      </article>
+      <article class="project">
+        <img class="shot" src="work/raytracer.jpg" width="480" height="360" alt="ray traced glass, metal and matte spheres">
+        <div>
+          <h3><a href="https://github.com/anmol-goyal7/ray-tracing" target="_blank" rel="noopener noreferrer">ray tracer in c++</a></h3>
+          <p>2026</p>
+          <p><a href="https://github.com/anmol-goyal7/ray-tracing" target="_blank" rel="noopener noreferrer">code</a></p>
+          <p class="desc">recursive ray tracer built following <cite>ray tracing in one weekend</cite>: monte carlo sampling, diffuse, metal and dielectric materials, stochastic antialiasing, a defocus-blur camera and gamma correction. writes raw ppm, no dependencies.</p>
+        </div>
+      </article>
 
       <h2>interests</h2>
       <ul>
         <li><strong>robotics.</strong> recently introduced to robotics, and for now i am loving it. it's what i am focused on right now; see modern robotics in c++ under work.</li>
         <li><strong>graphics.</strong> spent my 2nd semester mostly understanding how a ray tracer works. looking towards getting deeper into it, but for now there's not particularly anything graphics-related that i am doing.</li>
         <li><strong>space.</strong> read about black holes and the big bang theory in high school. these days i spend my free time reading about space rovers.</li>
-      </ul>
-    </section>
-
-    <!-- demos -->
-    <section class="view" id="demos" data-page="demos" aria-labelledby="t-demos">
-      <h1 id="t-demos" class="visually-hidden">demos</h1>
-
-      <p>physics sims i wrote from scratch in c++ with raylib, compiled to webassembly so they run in the browser. the rocket is my own project, built up in stages; billiards is from following matthias müller's <cite>ten minute physics</cite>, with eigen for the vector math. <code>esc</code> stops a sim; reload the page to start it again.</p>
-
-      <h2>rocket</h2>
-      <video class="preview" src="demos/rocket/preview.mp4" poster="demos/rocket/preview.jpg" width="480" height="360" controls muted loop playsinline preload="none" aria-label="preview of rocket"></video>
-      <p>a falcon 9 launch with its real numbers: 549 t at liftoff and 7.6 MN of thrust, burning 395.7 t of propellant until the engines cut off at about 144 s, then coasting and falling back. no air yet; drag, tilt and landing come in later stages.</p>
-      <p><a href="demos/rocket/">run it</a></p>
-
-      <h2>billiards</h2>
-      <video class="preview" src="demos/billiards/preview.mp4" poster="demos/billiards/preview.jpg" width="480" height="360" controls muted loop playsinline preload="none" aria-label="preview of billiards"></video>
-      <p>30 balls of different sizes colliding with each other and the walls, with a slider for restitution: 1 is perfectly elastic, 0 fully inelastic. the preview slides it from 1 to 0 and back.</p>
-      <p><a href="demos/billiards/">run it</a> &middot; <a href="https://github.com/anmol-goyal7/sim/tree/main/tenmin/03_billiards" target="_blank" rel="noopener noreferrer">source</a></p>
-    </section>
-
-    <!-- bookshelf -->
-    <section class="view" id="bookshelf" data-page="bookshelf" aria-labelledby="t-bookshelf">
-      <h1 id="t-bookshelf" class="visually-hidden">bookshelf</h1>
-      <ul>
-        <li>
-          <p><cite>let us c</cite> <span class="meta">yashavant kanetkar</span></p>
-          <p>my first programming book.</p>
-        </li>
-        <li>
-          <p><cite>ray tracing in one weekend</cite> <span class="meta">peter shirley</span></p>
-          <p>introduced me to graphics.</p>
-        </li>
-        <li>
-          <p><cite>modern robotics</cite> <span class="meta">kevin lynch and frank park</span></p>
-          <p>currently my main read.</p>
-        </li>
-        <li>
-          <p><cite>the theory of everything</cite> <span class="meta">stephen hawking</span></p>
-          <p>read this book during high school. reading it made me fall in love with physics.</p>
-        </li>
-        <li>
-          <p><cite>can't hurt me</cite> <span class="meta">david goggins</span></p>
-          <p>it is a life-changing book. i think everyone should read this.</p>
-        </li>
-        <li>
-          <p><cite>the subtle art of not giving a f*ck</cite> <span class="meta">mark manson</span></p>
-          <p>after reading this, my cortisol is usually on the lower side.</p>
-        </li>
       </ul>
     </section>
 
@@ -422,29 +424,23 @@
 
   </main>
 
+  <footer class="credit">layout from <a href="https://jonbarron.info/" target="_blank" rel="noopener noreferrer">jon barron</a></footer>
+
 </div>
 
 <script>
-  // tiny hash router: #about, #demos, #bookshelf, #setup, #training
+  // tiny hash router: #about, #setup, #training
   (function () {
-    var pages = ['about', 'demos', 'bookshelf', 'setup', 'training'];
+    var pages = ['about', 'setup', 'training'];
     var views = document.querySelectorAll('.view');
     var links = document.querySelectorAll('.pages a');
-    var previews = document.querySelectorAll('.preview');
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // the ids are for browsers without javascript; drop them so the browser doesn't scroll past the header
     views.forEach(function (v) { v.removeAttribute('id'); });
 
-    // previews only play while #demos is showing; with reduced motion they keep their controls instead
-    previews.forEach(function (v) { v.controls = still; });
-
-    function playPreviews(on) {
-      previews.forEach(function (v) {
-        if (on && !still) { var p = v.play(); if (p) p.catch(function () {}); }
-        else v.pause();
-      });
-    }
+    // the black hole loops by itself; with reduced motion it stays on its first frame
+    if (still) document.querySelectorAll('video[autoplay]').forEach(function (v) { v.autoplay = false; v.pause(); });
 
     function show() {
       var name = location.hash.slice(1);
@@ -458,7 +454,6 @@
         else a.removeAttribute('aria-current');
       });
       document.title = name === 'about' ? 'anmol goyal' : name + ' - anmol goyal';
-      playPreviews(name === 'demos');
       window.scrollTo(0, 0);
     }
 
